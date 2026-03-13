@@ -85,75 +85,44 @@ export default function ContactPage() {
       </section>
 
       {/* Contact Form & Info */}
-      <section className="py-32 px-10">
-        <div className="max-w-7xl mx-auto">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-20">
+      <section className="min-h-screen py-40 px-10 flex flex-col justify-center">
+        <div className="max-w-7xl mx-auto w-full">
+          <div className="text-center mb-24">
+            <span className="font-dm text-[11px] uppercase tracking-[0.2em] text-[#f97316] block mb-6">GET IN TOUCH</span>
+            <h2 className="font-bebas text-[160px] leading-none" style={{ letterSpacing: '-0.01em' }}>REACH●OUT</h2>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-0 border border-white/10">
             {/* Contact Info */}
-            <div className="contact-grid space-y-12">
-              <div className="contact-item">
-                <h3 className="font-dm text-[11px] uppercase tracking-[0.2em] mb-4 text-[#f97316]">PHONE</h3>
-                <p className="font-bebas text-[32px] leading-none mb-2">+44 20 7123 4567</p>
-                <p className="font-dm font-light text-[17px] leading-[1.8]" style={{ color: 'rgba(255, 255, 255, 0.45)' }}>
-                  24-hour concierge available
-                </p>
-              </div>
-
-              <div className="contact-item">
-                <h3 className="font-dm text-[11px] uppercase tracking-[0.2em] mb-4 text-[#f97316]">EMAIL</h3>
-                <p className="font-bebas text-[32px] leading-none mb-2">info@fundamentum.com</p>
-                <p className="font-dm font-light text-[17px] leading-[1.8]" style={{ color: 'rgba(255, 255, 255, 0.45)' }}>
-                  Response within 2 hours
-                </p>
-              </div>
-
-              <div className="contact-item">
-                <h3 className="font-dm text-[11px] uppercase tracking-[0.2em] mb-4 text-[#f97316]">HEADQUARTERS</h3>
-                <p className="font-bebas text-[32px] leading-none">114 Mount Street</p>
-                <p className="font-bebas text-[32px] leading-none mb-2">Mayfair, London W1K 3NH</p>
-                <p className="font-dm font-light text-[17px] leading-[1.8]" style={{ color: 'rgba(255, 255, 255, 0.45)' }}>
-                  By appointment only
-                </p>
-              </div>
-
-              <div className="contact-item border-t border-white/10 pt-12">
-                <h3 className="font-dm text-[11px] uppercase tracking-[0.2em] mb-6 text-[#f97316]">OFFICE HOURS</h3>
-                <div className="space-y-2 font-dm font-light text-[17px] leading-[1.8]" style={{ color: 'rgba(255, 255, 255, 0.45)' }}>
-                  <p>Monday - Friday: 9:00 AM - 8:00 PM</p>
-                  <p>Saturday: 10:00 AM - 6:00 PM</p>
-                  <p>Sunday: By Appointment</p>
+            <div className="contact-grid border-r border-white/10">
+              {[
+                { label: "PHONE", value: "+44 20 7123 4567", sub: "24-hour concierge available" },
+                { label: "EMAIL", value: "info@fundamentum.com", sub: "Response within 2 hours" },
+                { label: "HEADQUARTERS", value: "114 Mount Street, Mayfair", sub: "London W1K 3NH · By appointment only" },
+                { label: "OFFICE HOURS", value: "Mon–Fri  9AM–8PM", sub: "Sat 10AM–6PM · Sun by appointment" },
+              ].map((item, i) => (
+                <div key={i} className="contact-item p-12 border-b border-white/10 last:border-b-0 hover:bg-[#f97316]/5 transition-all duration-500 group">
+                  <h3 className="font-dm text-[11px] uppercase tracking-[0.2em] mb-4 text-[#f97316]">{item.label}</h3>
+                  <p className="font-bebas text-[40px] leading-none mb-3 group-hover:text-[#f97316] transition-colors duration-300">{item.value}</p>
+                  <p className="font-dm font-light text-[17px] leading-[1.8]" style={{ color: 'rgba(255,255,255,0.45)' }}>{item.sub}</p>
                 </div>
-              </div>
+              ))}
             </div>
 
             {/* Contact Form */}
-            <form ref={formRef} className="space-y-8">
+            <form ref={formRef} className="p-12 space-y-8">
               <div className="form-field">
                 <label className="font-dm text-[11px] uppercase tracking-[0.2em] block mb-3">FULL NAME</label>
-                <input
-                  type="text"
-                  className="w-full bg-transparent border-b border-white/10 py-4 font-dm font-light text-[17px] focus:border-[#f97316] outline-none transition-colors"
-                  placeholder="Enter your name"
-                />
+                <input type="text" className="w-full bg-transparent border-b border-white/10 py-4 font-dm font-light text-[17px] focus:border-[#f97316] outline-none transition-colors" placeholder="Enter your name" />
               </div>
-
               <div className="form-field">
                 <label className="font-dm text-[11px] uppercase tracking-[0.2em] block mb-3">EMAIL ADDRESS</label>
-                <input
-                  type="email"
-                  className="w-full bg-transparent border-b border-white/10 py-4 font-dm font-light text-[17px] focus:border-[#f97316] outline-none transition-colors"
-                  placeholder="your@email.com"
-                />
+                <input type="email" className="w-full bg-transparent border-b border-white/10 py-4 font-dm font-light text-[17px] focus:border-[#f97316] outline-none transition-colors" placeholder="your@email.com" />
               </div>
-
               <div className="form-field">
                 <label className="font-dm text-[11px] uppercase tracking-[0.2em] block mb-3">PHONE NUMBER</label>
-                <input
-                  type="tel"
-                  className="w-full bg-transparent border-b border-white/10 py-4 font-dm font-light text-[17px] focus:border-[#f97316] outline-none transition-colors"
-                  placeholder="+44 20 xxxx xxxx"
-                />
+                <input type="tel" className="w-full bg-transparent border-b border-white/10 py-4 font-dm font-light text-[17px] focus:border-[#f97316] outline-none transition-colors" placeholder="+44 20 xxxx xxxx" />
               </div>
-
               <div className="form-field">
                 <label className="font-dm text-[11px] uppercase tracking-[0.2em] block mb-3">INTEREST</label>
                 <select className="w-full bg-transparent border-b border-white/10 py-4 font-dm font-light text-[17px] focus:border-[#f97316] outline-none transition-colors">
@@ -164,17 +133,11 @@ export default function ContactPage() {
                   <option value="membership" className="bg-[#0a0a0a]">Membership Inquiry</option>
                 </select>
               </div>
-
               <div className="form-field">
                 <label className="font-dm text-[11px] uppercase tracking-[0.2em] block mb-3">MESSAGE</label>
-                <textarea
-                  rows={5}
-                  className="w-full bg-transparent border border-white/10 p-4 font-dm font-light text-[17px] focus:border-[#f97316] outline-none transition-colors resize-none"
-                  placeholder="Tell us about your vision..."
-                />
+                <textarea rows={6} className="w-full bg-transparent border border-white/10 p-4 font-dm font-light text-[17px] focus:border-[#f97316] outline-none transition-colors resize-none" placeholder="Tell us about your vision..." />
               </div>
-
-              <button type="submit" className="form-field px-7 py-4 rounded-full text-white text-[14px] border transition hover:bg-white/10" style={{ background: 'rgba(255, 255, 255, 0.1)', borderColor: 'rgba(255, 255, 255, 0.2)' }}>
+              <button type="submit" className="form-field px-8 py-4 rounded-full text-white font-dm text-[13px] uppercase tracking-[0.15em] border border-white/20 hover:border-[#f97316] hover:bg-[#f97316]/10 transition-all duration-300">
                 Send Inquiry →
               </button>
             </form>
@@ -183,59 +146,62 @@ export default function ContactPage() {
       </section>
 
       {/* Map Section */}
-      <section className="px-10 mb-32">
+      <section className="px-10 mb-0">
         <div className="max-w-7xl mx-auto">
-          <div className="relative h-[60vh] overflow-hidden grayscale">
-            <div className="absolute inset-0 bg-black/40 z-10 flex items-center justify-center">
-              <div className="text-center">
-                <h3 className="font-bebas text-[48px] mb-4 leading-none">Visit Our Showroom</h3>
-                <p className="font-dm text-[11px] uppercase tracking-[0.2em]">114 MOUNT STREET, MAYFAIR</p>
+          <div className="relative h-[70vh] overflow-hidden grayscale hover:grayscale-0 transition-all duration-700">
+            <div className="absolute inset-0 bg-black/50 z-10 flex items-end p-16">
+              <div>
+                <span className="font-dm text-[11px] uppercase tracking-[0.2em] text-[#f97316] block mb-4">VISIT US</span>
+                <h3 className="font-bebas text-[72px] leading-none mb-3">Our Showroom</h3>
+                <p className="font-dm text-[11px] uppercase tracking-[0.2em]" style={{ color: 'rgba(255,255,255,0.5)' }}>114 MOUNT STREET, MAYFAIR, LONDON</p>
               </div>
             </div>
-            <img
-              src="https://images.unsplash.com/photo-1524661135-423995f22d0b?q=80&w=2074&auto=format&fit=crop"
-              alt="Mayfair Location"
-              className="w-full h-full object-cover"
-            />
+            <img src="https://images.unsplash.com/photo-1524661135-423995f22d0b?q=80&w=2074&auto=format&fit=crop" alt="Mayfair Location" className="w-full h-full object-cover scale-105" />
           </div>
         </div>
       </section>
 
       {/* FAQ Section */}
-      <section className="faq-section py-32 px-10 bg-white/[0.02]">
-        <div className="max-w-4xl mx-auto">
-          <div className="text-center mb-20">
-            <h2 className="font-bebas text-[140px] leading-none" style={{ letterSpacing: '-0.01em' }}>
-              FAQ
-            </h2>
-          </div>
+      <section className="faq-section min-h-screen py-40 px-10 bg-white/[0.02] flex flex-col justify-center">
+        <div className="max-w-7xl mx-auto w-full">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-start">
+            {/* Left: sticky heading */}
+            <div className="lg:sticky lg:top-40">
+              <span className="font-dm text-[11px] uppercase tracking-[0.2em] text-[#f97316] block mb-6">COMMON QUESTIONS</span>
+              <h2 className="font-bebas text-[120px] leading-none mb-8" style={{ letterSpacing: '-0.01em' }}>FAQ</h2>
+              <p className="font-dm font-light text-[17px] leading-[1.8] max-w-[380px]" style={{ color: 'rgba(255,255,255,0.45)' }}>
+                Everything you need to know before beginning your journey with us.
+              </p>
+            </div>
 
-          <div className="space-y-12">
-            {[
-              {
-                q: "What makes Fundamentum different?",
-                a: "We approach real estate as a curatorial art form, selecting only properties with architectural significance and soul. Our bespoke matching process ensures you find not just a house, but a home that resonates with your vision."
-              },
-              {
-                q: "How long does the property search process take?",
-                a: "Every client journey is unique. Some find their perfect property within weeks, while others prefer a more considered approach over several months. We never rush the process—excellence takes time."
-              },
-              {
-                q: "Do you offer property management services?",
-                a: "Yes, our lifetime concierge service includes comprehensive property management, from maintenance coordination to rental management for investment properties."
-              },
-              {
-                q: "What is your fee structure?",
-                a: "Our fees are transparent and competitive. We'll discuss our commission structure during your initial consultation, tailored to your specific requirements and property type."
-              }
-            ].map((faq, i) => (
-              <div key={i} className="faq-item border-b border-white/10 pb-12">
-                <h3 className="font-bebas text-[28px] mb-4 leading-none">{faq.q}</h3>
-                <p className="font-dm font-light text-[17px] leading-[1.8]" style={{ color: 'rgba(255, 255, 255, 0.45)' }}>
-                  {faq.a}
-                </p>
-              </div>
-            ))}
+            {/* Right: questions */}
+            <div className="border border-white/10">
+              {[
+                {
+                  q: "What makes Fundamentum different?",
+                  a: "We approach real estate as a curatorial art form, selecting only properties with architectural significance and soul. Our bespoke matching process ensures you find not just a house, but a home that resonates with your vision."
+                },
+                {
+                  q: "How long does the property search process take?",
+                  a: "Every client journey is unique. Some find their perfect property within weeks, while others prefer a more considered approach over several months. We never rush the process—excellence takes time."
+                },
+                {
+                  q: "Do you offer property management services?",
+                  a: "Yes, our lifetime concierge service includes comprehensive property management, from maintenance coordination to rental management for investment properties."
+                },
+                {
+                  q: "What is your fee structure?",
+                  a: "Our fees are transparent and competitive. We'll discuss our commission structure during your initial consultation, tailored to your specific requirements and property type."
+                }
+              ].map((faq, i) => (
+                <div key={i} className="faq-item p-10 border-b border-white/10 last:border-b-0 hover:bg-[#f97316]/5 transition-all duration-500 group">
+                  <h3 className="font-bebas text-[36px] mb-4 leading-none group-hover:text-[#f97316] transition-colors duration-300">{faq.q}</h3>
+                  <p className="font-dm font-light text-[17px] leading-[1.8]" style={{ color: 'rgba(255, 255, 255, 0.45)' }}>
+                    {faq.a}
+                  </p>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>

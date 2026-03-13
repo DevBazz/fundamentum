@@ -199,25 +199,36 @@ export default function PropertiesPage() {
       </section>
 
       {/* Global Locations */}
-      <section className="locations-section py-32 px-10 bg-white/[0.02]">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-20">
-            <h2 className="font-bebas text-[140px] leading-none mb-6" style={{ letterSpacing: '-0.01em' }}>
+      <section className="locations-section min-h-screen py-40 px-10 bg-white/[0.02] flex flex-col justify-center">
+        <div className="max-w-7xl mx-auto w-full">
+          <div className="text-center mb-24">
+            <span className="font-dm text-[11px] uppercase tracking-[0.2em] text-[#f97316] block mb-6">WORLDWIDE PRESENCE</span>
+            <h2 className="font-bebas text-[160px] leading-none mb-8" style={{ letterSpacing: '-0.01em' }}>
               GLOBAL●REACH
             </h2>
             <p className="font-dm font-light text-[17px] max-w-[600px] mx-auto leading-[1.8]" style={{ color: 'rgba(255, 255, 255, 0.45)' }}>
-              Prestigious properties in the world's most coveted destinations
+              Prestigious properties in the world's most coveted destinations, curated for the discerning few
             </p>
           </div>
 
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-0 border border-white/10">
             {[
-              "London", "Monaco", "New York", "Dubai",
-              "Paris", "Hong Kong", "Los Angeles", "Singapore",
-              "Miami", "Geneva", "Tokyo", "Sydney"
-            ].map((city, i) => (
-              <div key={i} className="location-item text-center py-12 border border-white/10 hover:border-[#f97316] transition-colors duration-500 group">
-                <p className="font-bebas text-[32px] group-hover:text-[#f97316] transition-colors duration-300">{city}</p>
+              { city: "London", region: "United Kingdom" },
+              { city: "Monaco", region: "French Riviera" },
+              { city: "New York", region: "United States" },
+              { city: "Dubai", region: "UAE" },
+              { city: "Paris", region: "France" },
+              { city: "Hong Kong", region: "China SAR" },
+              { city: "Los Angeles", region: "United States" },
+              { city: "Singapore", region: "Southeast Asia" },
+              { city: "Miami", region: "United States" },
+              { city: "Geneva", region: "Switzerland" },
+              { city: "Tokyo", region: "Japan" },
+              { city: "Sydney", region: "Australia" },
+            ].map((item, i) => (
+              <div key={i} className="location-item text-center py-16 px-6 border border-white/10 hover:bg-[#f97316]/5 hover:border-[#f97316] transition-all duration-500 group cursor-pointer">
+                <p className="font-bebas text-[40px] leading-none mb-2 group-hover:text-[#f97316] transition-colors duration-300">{item.city}</p>
+                <p className="font-dm text-[10px] uppercase tracking-[0.15em]" style={{ color: 'rgba(255,255,255,0.3)' }}>{item.region}</p>
               </div>
             ))}
           </div>
@@ -225,44 +236,44 @@ export default function PropertiesPage() {
       </section>
 
       {/* Investment Intelligence */}
-      <section className="investment-section py-32 px-10">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-20">
-            <div className="inline-block mb-6">
-              <span className="font-dm text-[11px] uppercase tracking-[0.2em] text-[#f97316]">INVESTMENT</span>
-            </div>
-            <h2 className="font-bebas text-[140px] leading-none" style={{ letterSpacing: '-0.01em' }}>
+      <section className="investment-section min-h-screen py-40 px-10 flex flex-col justify-center">
+        <div className="max-w-7xl mx-auto w-full">
+          <div className="text-center mb-24">
+            <span className="font-dm text-[11px] uppercase tracking-[0.2em] text-[#f97316] block mb-6">INVESTMENT</span>
+            <h2 className="font-bebas text-[160px] leading-none mb-8" style={{ letterSpacing: '-0.01em' }}>
               WEALTH●BUILDING
             </h2>
+            <p className="font-dm font-light text-[17px] max-w-[600px] mx-auto leading-[1.8]" style={{ color: 'rgba(255, 255, 255, 0.45)' }}>
+              Strategic real estate investments that generate lasting generational wealth
+            </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-16 mb-20">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-0 border border-white/10 mb-24">
             {[
-              { metric: "18.2%", label: "Average Annual ROI" },
-              { metric: "£2.4M", label: "Average Appreciation" },
-              { metric: "97%", label: "Client Satisfaction" }
+              { metric: "18.2%", label: "Average Annual ROI", desc: "Outperforming traditional markets" },
+              { metric: "£2.4M", label: "Average Appreciation", desc: "Per property over 5 years" },
+              { metric: "97%", label: "Client Satisfaction", desc: "Across all transactions" }
             ].map((stat, i) => (
-              <div key={i} className="investment-card text-center border border-white/10 p-12 hover:border-[#f97316] transition-colors duration-500">
-                <div className="font-bebas text-[72px] leading-none mb-4 text-[#f97316]">{stat.metric}</div>
-                <p className="font-dm text-[11px] uppercase tracking-[0.15em]" style={{ color: 'rgba(255, 255, 255, 0.4)' }}>
-                  {stat.label}
-                </p>
+              <div key={i} className="investment-card text-center py-20 px-12 border border-white/10 hover:bg-[#f97316]/5 hover:border-[#f97316] transition-all duration-500 group">
+                <div className="font-bebas text-[100px] leading-none mb-4 text-[#f97316] group-hover:scale-110 transition-transform duration-500">{stat.metric}</div>
+                <p className="font-bebas text-[22px] mb-3 leading-none">{stat.label}</p>
+                <p className="font-dm text-[13px]" style={{ color: 'rgba(255, 255, 255, 0.35)' }}>{stat.desc}</p>
               </div>
             ))}
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-20">
-            <div className="border-l border-white/10 pl-10">
-              <h3 className="font-bebas text-[48px] mb-8">Market Performance</h3>
-              <div className="space-y-6">
+            <div className="border-l-2 border-[#f97316] pl-12">
+              <h3 className="font-bebas text-[56px] mb-10 leading-none">Market Performance</h3>
+              <div className="space-y-8">
                 {[
                   "Limited supply in prime locations",
                   "35% increase in ultra-luxury segment",
                   "Strong capital appreciation",
                   "Rental yield optimization"
                 ].map((point, i) => (
-                  <div key={i} className="flex items-start gap-4">
-                    <span className="w-2 h-2 bg-[#f97316] rounded-full mt-2" />
+                  <div key={i} className="flex items-start gap-5">
+                    <span className="w-2 h-2 bg-[#f97316] rounded-full mt-3 flex-shrink-0" />
                     <span className="font-dm font-light text-[17px] leading-[1.8]" style={{ color: 'rgba(255, 255, 255, 0.7)' }}>
                       {point}
                     </span>
@@ -271,17 +282,17 @@ export default function PropertiesPage() {
               </div>
             </div>
 
-            <div className="border-l border-white/10 pl-10">
-              <h3 className="font-bebas text-[48px] mb-8">Strategic Value</h3>
-              <div className="space-y-6">
+            <div className="border-l-2 border-white/10 pl-12">
+              <h3 className="font-bebas text-[56px] mb-10 leading-none">Strategic Value</h3>
+              <div className="space-y-8">
                 {[
                   "Tangible asset with intrinsic value",
                   "Hedge against market volatility",
                   "Generational wealth building",
                   "Lifestyle and financial returns"
                 ].map((point, i) => (
-                  <div key={i} className="flex items-start gap-4">
-                    <span className="w-2 h-2 bg-[#f97316] rounded-full mt-2" />
+                  <div key={i} className="flex items-start gap-5">
+                    <span className="w-2 h-2 bg-[#f97316] rounded-full mt-3 flex-shrink-0" />
                     <span className="font-dm font-light text-[17px] leading-[1.8]" style={{ color: 'rgba(255, 255, 255, 0.7)' }}>
                       {point}
                     </span>
