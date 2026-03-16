@@ -10,7 +10,7 @@ export default function AtmosphericSection() {
     >
       <div className="absolute inset-0" style={{ background: 'rgba(0, 0, 0, 0.5)' }} />
       
-      <div className="absolute bottom-12 left-12 max-w-[380px]">
+      <div className="absolute bottom-12 left-10 md:left-[60px] xl:left-[80px] max-w-[380px]">
         <p className="font-dm font-light text-[17px] leading-[1.8]" style={{ color: 'rgba(255, 255, 255, 0.7)' }}>
           Perched above the valley, each residence offers breathtaking panoramic views that stretch 
           to the horizon. Experience the perfect balance of privacy and connection to nature, 

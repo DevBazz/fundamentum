@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import Lenis from "lenis";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
@@ -8,26 +9,24 @@ gsap.registerPlugin(ScrollTrigger);
 
 export default function SmoothScroll({ children }: { children: React.ReactNode }) {
   useEffect(() => {
-    // Smooth scroll configuration
-    const scrollConfig = {
-      smooth: 1.2,
-      effects: true,
-      smoothTouch: 0.1,
-    };
+    const lenis = new Lenis({
+      duration: 1.2,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true,
+    });
 
-    // Enable smooth scrolling behavior
-    document.documentElement.style.scrollBehavior = "smooth";
+    // Sync Lenis with GSAP ScrollTrigger
+    lenis.on("scroll", ScrollTrigger.update);
 
-    // Refresh ScrollTrigger on resize
-    const handleResize = () => {
-      ScrollTrigger.refresh();
-    };
+    gsap.ticker.add((time) => {
+      lenis.raf(time * 1000);
+    });
 
-    window.addEventListener("resize", handleResize);
+    gsap.ticker.lagSmoothing(0);
 
     return () => {
-      window.removeEventListener("resize", handleResize);
-      document.documentElement.style.scrollBehavior = "auto";
+      lenis.destroy();
+      gsap.ticker.remove((time) => lenis.raf(time * 1000));
     };
   }, []);
 

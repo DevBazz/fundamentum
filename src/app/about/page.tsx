@@ -33,34 +33,28 @@ export default function AboutPage() {
         pinSpacing: true,
       });
 
+      gsap.set(".story-text", { autoAlpha: 1, y: 0 });
       gsap.from(".story-text", {
-        scrollTrigger: {
-          trigger: ".story-text",
-          start: "top 80%",
-        },
-        opacity: 0,
+        scrollTrigger: { trigger: storyRef.current, start: "top 80%" },
+        autoAlpha: 0,
         y: 50,
         stagger: 0.2,
         duration: 1.5,
       });
 
+      gsap.set(".value-card", { autoAlpha: 1, y: 0 });
       gsap.from(".value-card", {
-        scrollTrigger: {
-          trigger: ".values-section",
-          start: "top 70%",
-        },
-        opacity: 0,
+        scrollTrigger: { trigger: ".values-section", start: "top 80%" },
+        autoAlpha: 0,
         y: 60,
         stagger: 0.2,
         duration: 1.2,
       });
 
+      gsap.set(".milestone-item", { autoAlpha: 1, x: 0 });
       gsap.from(".milestone-item", {
-        scrollTrigger: {
-          trigger: ".milestones-section",
-          start: "top 70%",
-        },
-        opacity: 0,
+        scrollTrigger: { trigger: ".milestones-section", start: "top 80%" },
+        autoAlpha: 0,
         x: -40,
         stagger: 0.15,
         duration: 1,
@@ -93,7 +87,7 @@ export default function AboutPage() {
 
       {/* Story Section */}
       <section ref={storyRef} className="min-h-screen bg-[#0a0a0a] flex items-center py-40">
-        <div className="max-w-7xl mx-auto px-10 w-full">
+        <div className="max-w-7xl mx-auto px-10 md:px-[60px] xl:px-[80px] w-full">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-24 items-center">
             {/* Left */}
             <div>
@@ -127,7 +121,7 @@ export default function AboutPage() {
       </section>
 
       {/* Values Grid */}
-      <section className="values-section min-h-screen py-40 px-10 bg-white/[0.02] flex flex-col justify-center">
+      <section className="values-section min-h-screen py-40 px-10 md:px-[60px] xl:px-[80px] bg-white/[0.02] flex flex-col justify-center">
         <div className="max-w-7xl mx-auto w-full">
           <div className="text-center mb-24">
             <span className="font-dm text-[11px] uppercase tracking-[0.2em] text-[#f97316] block mb-6">WHAT DRIVES US</span>
@@ -155,7 +149,7 @@ export default function AboutPage() {
       </section>
 
       {/* Milestones Timeline */}
-      <section className="milestones-section min-h-screen py-40 px-10 flex flex-col justify-center">
+      <section className="milestones-section min-h-screen py-40 px-10 md:px-[60px] xl:px-[80px] flex flex-col justify-center">
         <div className="max-w-7xl mx-auto w-full">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-start">
             {/* Left: sticky heading */}

@@ -77,25 +77,28 @@ export default function PropertiesPage() {
 
   useEffect(() => {
     const ctx = gsap.context(() => {
+      gsap.set(".property-card", { autoAlpha: 1, y: 0 });
       gsap.from(".property-card", {
-        scrollTrigger: { trigger: ".properties-grid", start: "top 70%" },
-        opacity: 0,
+        scrollTrigger: { trigger: ".properties-grid", start: "top 80%" },
+        autoAlpha: 0,
         y: 60,
         stagger: 0.15,
         duration: 1,
       });
 
+      gsap.set(".location-item", { autoAlpha: 1, scale: 1 });
       gsap.from(".location-item", {
-        scrollTrigger: { trigger: ".locations-section", start: "top 70%" },
-        opacity: 0,
+        scrollTrigger: { trigger: ".locations-section", start: "top 80%" },
+        autoAlpha: 0,
         scale: 0.9,
-        stagger: 0.1,
+        stagger: 0.08,
         duration: 0.8,
       });
 
+      gsap.set(".investment-card", { autoAlpha: 1, x: 0 });
       gsap.from(".investment-card", {
-        scrollTrigger: { trigger: ".investment-section", start: "top 70%" },
-        opacity: 0,
+        scrollTrigger: { trigger: ".investment-section", start: "top 80%" },
+        autoAlpha: 0,
         x: -60,
         stagger: 0.2,
         duration: 1,
@@ -123,7 +126,7 @@ export default function PropertiesPage() {
           <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-[#0a0a0a]" />
         </div>
         
-        <div className="relative z-10 text-center px-10">
+        <div className="relative z-10 text-center px-10 md:px-[60px] xl:px-[80px]">
           <h1 className="font-bebas text-white text-[180px] leading-[0.9] mb-6" style={{ letterSpacing: '-0.01em' }}>
             COLLECTION
           </h1>
@@ -143,7 +146,7 @@ export default function PropertiesPage() {
       </section>
 
       {/* Filters & Properties Grid */}
-      <section className="py-32 px-10">
+      <section className="py-32 px-10 md:px-[60px] xl:px-[80px]">
         <div className="max-w-7xl mx-auto">
           {/* Filters */}
           <div className="flex justify-center gap-12 mb-20 pb-8 border-b border-white/10">
@@ -199,7 +202,7 @@ export default function PropertiesPage() {
       </section>
 
       {/* Global Locations */}
-      <section className="locations-section min-h-screen py-40 px-10 bg-white/[0.02] flex flex-col justify-center">
+      <section className="locations-section min-h-screen py-40 px-10 md:px-[60px] xl:px-[80px] bg-white/[0.02] flex flex-col justify-center">
         <div className="max-w-7xl mx-auto w-full">
           <div className="text-center mb-24">
             <span className="font-dm text-[11px] uppercase tracking-[0.2em] text-[#f97316] block mb-6">WORLDWIDE PRESENCE</span>
@@ -236,7 +239,7 @@ export default function PropertiesPage() {
       </section>
 
       {/* Investment Intelligence */}
-      <section className="investment-section min-h-screen py-40 px-10 flex flex-col justify-center">
+      <section className="investment-section min-h-screen py-40 px-10 md:px-[60px] xl:px-[80px] flex flex-col justify-center">
         <div className="max-w-7xl mx-auto w-full">
           <div className="text-center mb-24">
             <span className="font-dm text-[11px] uppercase tracking-[0.2em] text-[#f97316] block mb-6">INVESTMENT</span>

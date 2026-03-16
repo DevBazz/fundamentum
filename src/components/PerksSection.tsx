@@ -67,21 +67,21 @@ export default function PerksSection() {
   }, []);
 
   return (
-    <section className="bg-[#edece7] py-40 px-16 min-h-[90vh] flex flex-col justify-center">
+    <section className="bg-[#edece7] py-24 md:py-40 px-10 md:px-[60px] xl:px-[80px] min-h-[90vh] flex flex-col justify-center">
       {/* Heading */}
-      <div ref={headingRef} className="text-center mb-24">
-        <h2 className="font-bebas text-[#0a0a0a] text-[100px] leading-tight mb-4">
+      <div ref={headingRef} className="text-center mb-16 md:mb-24">
+        <h2 className="font-bebas text-[#0a0a0a] leading-tight mb-4" style={{ fontSize: 'clamp(52px, 8vw, 100px)' }}>
           THE PERKS●OF●LIVING
         </h2>
-        <p className="italic text-[20px] font-dm" style={{ color: '#f97316' }}>
+        <p className="italic text-[17px] md:text-[20px] font-dm" style={{ color: '#f97316' }}>
           at Fundamentum Estates
         </p>
       </div>
 
       {/* Two Column Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-28 max-w-6xl mx-auto items-center">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-16 md:gap-28 max-w-6xl mx-auto items-center">
         {/* Left - Features List */}
-        <div className="space-y-0">
+        <div className="space-y-0 md:pl-10">
           {perks.map((perk, index) => (
             <div 
               key={index}
@@ -89,14 +89,14 @@ export default function PerksSection() {
               style={{ borderTop: '1px solid rgba(0, 0, 0, 0.1)' }}
             >
               <div>
-                <div className="font-dm font-bold text-[16px] uppercase tracking-[0.12em] text-[#0a0a0a] mb-3">
+                <div className="font-dm font-bold text-[14px] md:text-[16px] uppercase tracking-[0.12em] text-[#0a0a0a] mb-2 md:mb-3">
                   {perk.name}
                 </div>
-                <div className="font-dm font-light text-[17px] leading-[1.8]" style={{ color: 'rgba(10, 10, 10, 0.5)' }}>
+                <div className="font-dm font-light text-[15px] md:text-[17px] leading-[1.8]" style={{ color: 'rgba(10, 10, 10, 0.5)' }}>
                   {perk.desc}
                 </div>
               </div>
-              <div className="text-[#0a0a0a] text-[24px] opacity-30 group-hover:opacity-100 group-hover:translate-x-2 transition-all duration-300">→</div>
+              <div className="text-[#0a0a0a] text-[24px] opacity-30 group-hover:opacity-100 group-hover:translate-x-2 transition-all duration-300 ml-4">→</div>
             </div>
           ))}
         </div>
@@ -105,7 +105,7 @@ export default function PerksSection() {
         <div className="flex items-center justify-center">
           <div 
             ref={circleRef}
-            className="w-[400px] h-[400px] rounded-full bg-cover bg-center shadow-2xl"
+            className="w-[260px] h-[260px] md:w-[400px] md:h-[400px] rounded-full bg-cover bg-center shadow-2xl"
             style={{
               backgroundImage: 'url(https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=600&q=80)'
             }}

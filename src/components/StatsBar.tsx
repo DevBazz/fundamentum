@@ -62,22 +62,23 @@ export default function StatsBar() {
   }, []);
 
   return (
-    <section ref={statsRef} className="bg-[#111110] h-[200px] grid grid-cols-2 md:grid-cols-4">
+    <section ref={statsRef} className="bg-[#111110] grid grid-cols-2 md:grid-cols-4 py-10 md:py-0 md:h-[200px]">
       {stats.map((stat, index) => (
         <div 
           key={index}
-          className="stat-item flex flex-col items-center justify-center relative"
+          className="stat-item flex flex-col items-center justify-center py-8 md:py-0 relative"
           style={{
-            borderRight: index < 3 ? '1px solid rgba(255, 255, 255, 0.08)' : 'none'
+            borderRight: index % 2 === 0 ? '1px solid rgba(255, 255, 255, 0.08)' : 'none',
+            borderBottom: index < 2 ? '1px solid rgba(255, 255, 255, 0.08)' : 'none'
           }}
         >
-          <div className="text-[12px] uppercase tracking-[0.2em] mb-3 font-dm font-medium" style={{ color: 'rgba(255, 255, 255, 0.5)' }}>
+          <div className="text-[10px] md:text-[12px] uppercase tracking-[0.2em] mb-2 md:mb-3 font-dm font-medium" style={{ color: 'rgba(255, 255, 255, 0.5)' }}>
             {stat.label}
           </div>
-          <div className="stat-number font-bebas text-white text-[72px] leading-none">
+          <div className="stat-number font-bebas text-white text-[48px] md:text-[72px] leading-none">
             {stat.value}
           </div>
-          <div className="text-[12px] uppercase tracking-[0.2em] mt-3 font-dm" style={{ color: 'rgba(255, 255, 255, 0.4)' }}>
+          <div className="text-[10px] md:text-[12px] uppercase tracking-[0.2em] mt-2 md:mt-3 font-dm" style={{ color: 'rgba(255, 255, 255, 0.4)' }}>
             {stat.sublabel}
           </div>
         </div>

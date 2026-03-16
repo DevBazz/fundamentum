@@ -43,7 +43,7 @@ export default function Footer() {
   }, []);
 
   return (
-    <footer className="bg-[#0a0a0a] px-16 pt-32 pb-12 border-t border-white/10">
+    <footer className="bg-[#0a0a0a] px-10 md:px-[60px] xl:px-[80px] pt-32 pb-12 border-t border-white/10">
       {/* Info Grid */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-16 mb-24 max-w-7xl mx-auto">
         <div className="footer-col">

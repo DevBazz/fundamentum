@@ -11,26 +11,29 @@ gsap.registerPlugin(ScrollTrigger);
 export default function ServicesPage() {
   useEffect(() => {
     const ctx = gsap.context(() => {
+      gsap.set(".service-card", { autoAlpha: 1, y: 0 });
       gsap.from(".service-card", {
-        scrollTrigger: { trigger: ".services-grid", start: "top 70%" },
-        opacity: 0,
+        scrollTrigger: { trigger: ".services-grid", start: "top 80%" },
+        autoAlpha: 0,
         y: 60,
         stagger: 0.15,
         duration: 1,
       });
 
+      gsap.set(".process-step", { autoAlpha: 1, x: 0 });
       gsap.from(".process-step", {
-        scrollTrigger: { trigger: ".process-section", start: "top 70%" },
-        opacity: 0,
+        scrollTrigger: { trigger: ".process-section", start: "top 80%" },
+        autoAlpha: 0,
         x: -40,
         stagger: 0.2,
         duration: 1,
       });
 
+      gsap.set(".benefit-card", { autoAlpha: 1, scale: 1 });
       gsap.from(".benefit-card", {
-        scrollTrigger: { trigger: ".benefits-section", start: "top 70%" },
-        opacity: 0,
-        scale: 0.9,
+        scrollTrigger: { trigger: ".benefits-section", start: "top 80%" },
+        autoAlpha: 0,
+        scale: 0.95,
         stagger: 0.15,
         duration: 1,
       });
@@ -74,7 +77,7 @@ export default function ServicesPage() {
       </section>
 
       {/* Core Services */}
-      <section className="min-h-screen py-40 px-10 flex flex-col justify-center">
+      <section className="min-h-screen py-40 px-10 md:px-[60px] xl:px-[80px] flex flex-col justify-center">
         <div className="max-w-7xl mx-auto w-full">
           <div className="text-center mb-24">
             <span className="font-dm text-[11px] uppercase tracking-[0.2em] text-[#f97316] block mb-6">WHAT WE OFFER</span>
@@ -108,7 +111,7 @@ export default function ServicesPage() {
       </section>
 
       {/* Process Section */}
-      <section className="process-section min-h-screen py-40 px-10 bg-white/[0.02] flex flex-col justify-center">
+      <section className="process-section min-h-screen py-40 px-10 md:px-[60px] xl:px-[80px] bg-white/[0.02] flex flex-col justify-center">
         <div className="max-w-7xl mx-auto w-full">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-start">
             {/* Left: sticky heading */}
@@ -147,7 +150,7 @@ export default function ServicesPage() {
       </section>
 
       {/* Benefits Section */}
-      <section className="benefits-section min-h-screen py-40 px-10 flex flex-col justify-center">
+      <section className="benefits-section min-h-screen py-40 px-10 md:px-[60px] xl:px-[80px] flex flex-col justify-center">
         <div className="max-w-7xl mx-auto w-full">
           <div className="text-center mb-24">
             <span className="font-dm text-[11px] uppercase tracking-[0.2em] text-[#f97316] block mb-6">THE DIFFERENCE</span>

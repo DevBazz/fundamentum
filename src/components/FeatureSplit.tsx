@@ -65,28 +65,28 @@ export default function FeatureSplit() {
         {/* Left - Image */}
         <div 
           ref={imageRef}
-          className="bg-cover bg-center min-h-[500px] md:min-h-full"
+          className="bg-cover bg-center min-h-[300px] md:min-h-full"
           style={{
             backgroundImage: 'url(https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1200&q=80)'
           }}
         />
 
         {/* Right - Content */}
-        <div ref={contentRef} className="relative bg-[#111110] px-16 py-20 flex flex-col justify-center">
-          <h3 className="font-bebas text-white text-[90px] leading-tight mb-6">
+        <div ref={contentRef} className="relative bg-[#111110] px-10 md:px-[60px] xl:px-[80px] py-16 md:py-20 flex flex-col justify-center">
+          <h3 className="font-bebas text-white leading-tight mb-6" style={{ fontSize: 'clamp(48px, 7vw, 90px)' }}>
             FUNDAMENTUM
           </h3>
           <div className="text-[#f97316] text-[24px] mb-8">◆</div>
           
-          <p className="font-dm font-light text-[17px] max-w-[380px] leading-[1.8]" style={{ color: 'var(--muted)' }}>
+          <p className="font-dm font-light text-[15px] md:text-[17px] max-w-[380px] leading-[1.8]" style={{ color: 'var(--muted)' }}>
             An architectural masterpiece that stands as a testament to visionary design. 
             Every detail has been carefully considered to create spaces that inspire and elevate daily living.
           </p>
 
-          {/* Circular Image */}
+          {/* Circular Image — hidden on mobile */}
           <div 
             ref={circleRef}
-            className="absolute bottom-12 right-12 w-28 h-28 rounded-full bg-cover bg-center"
+            className="hidden md:block absolute bottom-12 right-12 w-28 h-28 rounded-full bg-cover bg-center"
             style={{
               backgroundImage: 'url(https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=200&q=80)'
             }}

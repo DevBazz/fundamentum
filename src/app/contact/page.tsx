@@ -13,34 +13,28 @@ export default function ContactPage() {
 
   useEffect(() => {
     const ctx = gsap.context(() => {
+      gsap.set(".contact-item", { autoAlpha: 1, y: 0 });
       gsap.from(".contact-item", {
-        scrollTrigger: {
-          trigger: ".contact-grid",
-          start: "top 70%",
-        },
-        opacity: 0,
+        scrollTrigger: { trigger: ".contact-grid", start: "top 80%" },
+        autoAlpha: 0,
         y: 40,
         stagger: 0.15,
         duration: 1,
       });
 
+      gsap.set(".form-field", { autoAlpha: 1, x: 0 });
       gsap.from(".form-field", {
-        scrollTrigger: {
-          trigger: formRef.current,
-          start: "top 70%",
-        },
-        opacity: 0,
+        scrollTrigger: { trigger: formRef.current, start: "top 80%" },
+        autoAlpha: 0,
         x: -30,
         stagger: 0.1,
         duration: 0.8,
       });
 
+      gsap.set(".faq-item", { autoAlpha: 1, y: 0 });
       gsap.from(".faq-item", {
-        scrollTrigger: {
-          trigger: ".faq-section",
-          start: "top 70%",
-        },
-        opacity: 0,
+        scrollTrigger: { trigger: ".faq-section", start: "top 80%" },
+        autoAlpha: 0,
         y: 40,
         stagger: 0.15,
         duration: 1,
@@ -85,7 +79,7 @@ export default function ContactPage() {
       </section>
 
       {/* Contact Form & Info */}
-      <section className="min-h-screen py-40 px-10 flex flex-col justify-center">
+      <section className="min-h-screen py-40 px-10 md:px-[60px] xl:px-[80px] flex flex-col justify-center">
         <div className="max-w-7xl mx-auto w-full">
           <div className="text-center mb-24">
             <span className="font-dm text-[11px] uppercase tracking-[0.2em] text-[#f97316] block mb-6">GET IN TOUCH</span>
@@ -146,10 +140,10 @@ export default function ContactPage() {
       </section>
 
       {/* Map Section */}
-      <section className="px-10 mb-0">
+      <section className="px-10 md:px-[60px] xl:px-[80px] mb-0">
         <div className="max-w-7xl mx-auto">
           <div className="relative h-[70vh] overflow-hidden grayscale hover:grayscale-0 transition-all duration-700">
-            <div className="absolute inset-0 bg-black/50 z-10 flex items-end p-16">
+            <div className="absolute inset-0 bg-black/50 z-10 flex items-end p-10 md:p-[60px] xl:p-[80px]">
               <div>
                 <span className="font-dm text-[11px] uppercase tracking-[0.2em] text-[#f97316] block mb-4">VISIT US</span>
                 <h3 className="font-bebas text-[72px] leading-none mb-3">Our Showroom</h3>
@@ -162,7 +156,7 @@ export default function ContactPage() {
       </section>
 
       {/* FAQ Section */}
-      <section className="faq-section min-h-screen py-40 px-10 bg-white/[0.02] flex flex-col justify-center">
+      <section className="faq-section min-h-screen py-40 px-10 md:px-[60px] xl:px-[80px] bg-white/[0.02] flex flex-col justify-center">
         <div className="max-w-7xl mx-auto w-full">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-start">
             {/* Left: sticky heading */}
